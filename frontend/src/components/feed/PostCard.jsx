@@ -22,7 +22,7 @@ import {
 import CommentSection from "@/components/feed/CommentSection";
 
 const API_URL =
-    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+    process.env.NEXT_PUBLIC_API_URL;
 
 export default function PostCard({
     post,
