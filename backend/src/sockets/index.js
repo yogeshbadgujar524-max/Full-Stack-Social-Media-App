@@ -16,9 +16,9 @@ export const initializeSocket = (httpServer) => {
       credentials: true,
       methods: ["GET", "POST"],
     },
+    transports: ["websocket", "polling"],
   });
 
-  // Authenticate socket connections
   io.use(async (socket, next) => {
     try {
       const token = socket.handshake.headers.cookie
