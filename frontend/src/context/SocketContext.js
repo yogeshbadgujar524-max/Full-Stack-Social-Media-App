@@ -30,9 +30,14 @@ export function SocketProvider({ children }) {
       return;
     }
 
+    console.log("Connecting Socket.IO to:", SOCKET_URL);
+
     const newSocket = io(SOCKET_URL, {
       withCredentials: true,
-      transports: ["websocket", "polling"],
+      transports: ["websocket"],
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 1000,
     });
 
     newSocket.on("connect", () => {
@@ -40,8 +45,8 @@ export function SocketProvider({ children }) {
       setConnected(true);
     });
 
-    newSocket.on("disconnect", () => {
-      console.log("Socket disconnected");
+    newSocket.on("disconnect", (reason) => {
+      console.log("Socket disconnected:", reason);
       setConnected(false);
     });
 
