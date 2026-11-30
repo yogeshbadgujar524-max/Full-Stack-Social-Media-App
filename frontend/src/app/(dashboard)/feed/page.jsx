@@ -137,25 +137,28 @@ export default function FeedPage() {
 
         {/* Create post shortcut */}
         {user?.username && (
-          <div className="mt-5 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div className="mt-5 pt-5 border-t border-slate-100 flex items-center justify-between gap-3 ">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 shrink-0 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
                 {user.name?.charAt(0)?.toUpperCase() || "U"}
               </div>
 
-              <p className="text-sm text-slate-500">
+              <p className="text-xs lg:text-sm md:text-sm text-slate-500 ">
                 Have something to share?
               </p>
             </div>
 
+            {/* <div className="mt-30 mr-40 lg:mt-auto lg:mr-auto"> */}
             <Link
               href={`/profile/${encodeURIComponent(user.username)}`}
               className="inline-flex items-center gap-2 shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition"
-            >
+              >
               <Plus size={17} />
               Create Post
             </Link>
-          </div>
+              </div>
+
+          // </div>
         )}
       </section>
 

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -41,7 +42,6 @@ export default function ProfileHeader({
   const username = profile?.username || "user";
   const bio = profile?.bio || "No bio added yet.";
 
-
   const [showCreateHighlight, setShowCreateHighlight] = useState(false);
   const [selectedHighlight, setSelectedHighlight] = useState(null);
   const [highlightsRefreshKey, setHighlightsRefreshKey] = useState(0);
@@ -53,9 +53,7 @@ export default function ProfileHeader({
   const [hasUnseenStory, setHasUnseenStory] = useState(false);
 
   const [storyRefreshKey, setStoryRefreshKey] = useState(0);
-
   const [showAvatarViewer, setShowAvatarViewer] = useState(false);
-
 
   useEffect(() => {
     if (!showAvatarViewer) return;
@@ -72,7 +70,6 @@ export default function ProfileHeader({
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [showAvatarViewer]);
-
 
   useEffect(() => {
     let cancelled = false;
@@ -100,7 +97,6 @@ export default function ProfileHeader({
     };
   }, [username, storyRefreshKey]);
 
-
   const handleStoryCreated = () => {
     setShowStoryUpload(false);
     setStoryRefreshKey((previous) => previous + 1);
@@ -123,15 +119,11 @@ export default function ProfileHeader({
 
   const profilePath = `/profile/${encodeURIComponent(username)}`;
 
-
   const handleFollowChange = (following) => {
-    // Inform ProfilePage about the updated follow status.
     onFollowChange?.(following);
 
-    // Refresh Highlights after follow/unfollow.
     setHighlightsRefreshKey((previous) => previous + 1);
 
-    // Close viewer if access is lost after unfollowing.
     if (!following) {
       setSelectedHighlight(null);
     }
@@ -139,28 +131,25 @@ export default function ProfileHeader({
 
   const handleHighlightCreated = () => {
     setShowCreateHighlight(false);
-
-    // Fetch the newly published Highlight.
     setHighlightsRefreshKey((previous) => previous + 1);
   };
 
   const handleHighlightDeleted = () => {
     setSelectedHighlight(null);
-
-    // Refresh the Highlight list after deletion.
     setHighlightsRefreshKey((previous) => previous + 1);
   };
 
   return (
-    <section className="overflow-hidden bg-white">
+    <section className="w-full min-w-0 overflow-hidden bg-white">
 
-      {/* Profile top navigation */}
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-6">
-        <div>
-          <h1 className="text-base font-bold text-slate-900">
+      {/* Profile navigation */}
+      <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-3 py-3 sm:px-6 sm:py-4">
+        <div className="min-w-0">
+          <h1 className="truncate text-sm font-bold text-slate-900 sm:text-base">
             {username}
           </h1>
-          <p className="text-xs text-slate-500">
+
+          <p className="truncate text-xs text-slate-500">
             {name}
           </p>
         </div>
@@ -169,36 +158,41 @@ export default function ProfileHeader({
           <Link
             href="/settings"
             aria-label="Settings"
-            className="rounded-lg p-2 text-slate-700 transition hover:bg-slate-100"
+            className="shrink-0 rounded-lg p-2 text-slate-700 transition hover:bg-slate-100"
           >
             <Settings size={21} />
           </Link>
         )}
       </div>
 
-      <div className="px-4 py-5 sm:px-6">
+      <div className="px-3 py-5 sm:px-6 sm:py-7">
 
-        {/* Avatar and profile statistics */}
-        <div className="flex items-center gap-5 sm:gap-10">
+        {/* Avatar and statistics */}
+        <div className="flex items-center gap-4 sm:gap-8 md:gap-12">
 
-          <div className="relative h-20 w-20 shrink-0 sm:h-28 sm:w-28">
+          {/* Avatar */}
+          <div className="relative h-[76px] w-[76px] shrink-0 sm:h-28 sm:w-28 md:h-32 md:w-32">
 
-            {/* Profile avatar with Story ring */}
             <button
               type="button"
               onClick={() => {
                 if (hasActiveStory) {
                   setShowStoryViewer(true);
                 }
-                setShowAvatarViewer(true)
+                setShowAvatarViewer(true);
               }}
-              aria-label={hasActiveStory ? `View ${username}'s Story` : `${name}'s avatar`}
-              className={`h-full w-full overflow-hidden rounded-full border-2 border-white bg-slate-100 ${hasActiveStory
-                ? isOwnProfile || hasUnseenStory
-                  ? "ring-4 ring-emerald-500 ring-offset-2"
-                  : "ring-4 ring-slate-300 ring-offset-2"
-                : "border-slate-200"
-                }`}
+              aria-label={
+                hasActiveStory
+                  ? `View ${username}'s Story`
+                  : `${name}'s avatar`
+              }
+              className={`h-full w-full overflow-hidden rounded-full border-2 border-white bg-slate-100 ${
+                hasActiveStory
+                  ? isOwnProfile || hasUnseenStory
+                    ? "ring-4 ring-emerald-500 ring-offset-2"
+                    : "ring-4 ring-slate-300 ring-offset-2"
+                  : "border-slate-200"
+              }`}
             >
               <img
                 src={avatarUrl}
@@ -207,22 +201,7 @@ export default function ProfileHeader({
               />
             </button>
 
-
-            {/* Showing profile avatar */}
-            {/* <button
-              type="button"
-              onClick={() => setShowAvatarViewer(true)}
-              aria-label="View profile picture"
-              className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100 transition hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-indigo-200 sm:h-28 sm:w-28"
-            >
-              <img
-                src={avatarUrl}
-                alt={`${name}'s avatar`}
-                className="h-full w-full object-cover"
-              />
-            </button> */}
-
-            {/* Add Story button - only on own profile */}
+            {/* Add Story */}
             {isOwnProfile && (
               <button
                 type="button"
@@ -235,168 +214,165 @@ export default function ProfileHeader({
             )}
           </div>
 
-          <div className="grid flex-1 grid-cols-3 gap-2 text-center">
-            <div>
-              <p className="text-lg font-bold text-slate-900 sm:text-xl">
+          {/* Statistics */}
+          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1 text-center sm:gap-4">
+
+            <div className="rounded-lg py-2">
+              <p className="text-base font-bold text-slate-900 sm:text-xl md:text-2xl">
                 {postsCount}
               </p>
-              <p className="text-xs text-slate-500 sm:text-sm">
+              <p className="text-[11px] text-slate-500 sm:text-sm">
                 Posts
               </p>
             </div>
 
             <Link
               href={`${profilePath}/followers`}
-              className="rounded-lg transition hover:bg-slate-50"
+              className="rounded-lg py-2 transition hover:bg-slate-50"
             >
-              <p className="text-lg font-bold text-slate-900 sm:text-xl">
+              <p className="text-base font-bold text-slate-900 sm:text-xl md:text-2xl">
                 {followersCount}
               </p>
-              <p className="text-xs text-slate-500 sm:text-sm">
+              <p className="text-[11px] text-slate-500 sm:text-sm">
                 Followers
               </p>
             </Link>
 
             <Link
               href={`${profilePath}/following`}
-              className="rounded-lg transition hover:bg-slate-50"
+              className="rounded-lg py-2 transition hover:bg-slate-50"
             >
-              <p className="text-lg font-bold text-slate-900 sm:text-xl">
+              <p className="text-base font-bold text-slate-900 sm:text-xl md:text-2xl">
                 {followingCount}
               </p>
-              <p className="text-xs text-slate-500 sm:text-sm">
+              <p className="text-[11px] text-slate-500 sm:text-sm">
                 Following
               </p>
             </Link>
+
           </div>
         </div>
 
         {/* Name and bio */}
-        <div className="mt-5">
-          <h2 className="text-sm font-bold text-slate-900">
+        <div className="mt-5 min-w-0">
+
+          <h2 className="break-words text-sm font-bold text-slate-900 sm:text-base">
             {name}
           </h2>
 
           <p
-            className={`mt-1 max-w-2xl whitespace-pre-wrap text-sm leading-6 text-slate-700 ${showFullBio ? "" : "line-clamp-3"
-              }`}
+            className={`mt-1 max-w-2xl whitespace-pre-wrap break-words text-sm leading-6 text-slate-700 ${
+              showFullBio ? "" : "line-clamp-3"
+            }`}
           >
             {bio}
           </p>
 
           {bio.length > 120 && (
             <button
+              type="button"
               onClick={() => setShowFullBio((previous) => !previous)}
-              className="mt-1 text-xs font-semibold text-indigo-600"
+              className="mt-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
             >
               {showFullBio ? "Show less" : "Read more"}
             </button>
           )}
 
-          <div className="mt-2 flex flex-wrap gap-4 text-xs text-slate-500">
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-500">
+
             {profile?.location && (
-              <span className="flex items-center gap-1">
-                <MapPin size={14} />
-                {profile.location}
+              <span className="flex min-w-0 items-center gap-1">
+                <MapPin size={14} className="shrink-0" />
+                <span className="break-words">{profile.location}</span>
               </span>
             )}
 
             {profile?.createdAt && (
               <span className="flex items-center gap-1">
-                <CalendarDays size={14} />
+                <CalendarDays size={14} className="shrink-0" />
                 Joined {new Date(profile.createdAt).toLocaleDateString()}
               </span>
             )}
+
           </div>
         </div>
 
         {/* Profile actions */}
-        <div className="mt-5 flex flex-wrap items-center gap-2">
+        <div className="mt-5 w-full">
 
           {isOwnProfile ? (
-            <>
 
-              < div className="flex-2 flex items-center justify-center gap-5 grid grid-cols-2 lg:grid-cols-4">
-                {/* Existing Edit Profile styling is preserved */}
-                <button
-                  onClick={onEdit}
-                  className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-                >
-                  <Pencil size={16} />
-                  Edit Profile
-                </button>
+            <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
 
-                <Link
-                  href="/saved-post"
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-                >
-                  <Bookmark size={16} />
-                  Saved Posts
-                </Link>
+              <button
+                type="button"
+                onClick={onEdit}
+                className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-200 px-2 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-3 sm:text-sm"
+              >
+                <Pencil size={15} className="shrink-0" />
+                <span className="truncate">Edit Profile</span>
+              </button>
 
-                <Link
-                  href="/create-post"
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-                >
-                  <ImagePlus size={16} />
-                  Create Post
-                </Link>
+              <Link
+                href="/saved-post"
+                className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-200 px-2 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-3 sm:text-sm"
+              >
+                <Bookmark size={15} className="shrink-0" />
+                <span className="truncate">Saved Posts</span>
+              </Link>
 
-                <Link
-                  href={`${profilePath}/posts`}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-                >
-                  <Grid3X3 size={16} />
-                  My Posts
-                </Link>
-              </div>
-            </>
+              <Link
+                href="/create-post"
+                className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-200 px-2 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-3 sm:text-sm"
+              >
+                <ImagePlus size={15} className="shrink-0" />
+                <span className="truncate">Create Post</span>
+              </Link>
+
+              <Link
+                href={`${profilePath}/posts`}
+                className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-200 px-2 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-3 sm:text-sm"
+              >
+                <Grid3X3 size={15} className="shrink-0" />
+                <span className="truncate">My Posts</span>
+              </Link>
+
+            </div>
+
           ) : (
-            <>
-              <FollowButton
-                userId={profile._id}
-                initialFollowing={isFollowing}
-                onFollowChange={handleFollowChange}
-              />
 
-              <MessageButton userId={profile._id} />
-            </>
-          )}
-        </div>
+            <div className="flex w-full flex-wrap items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <FollowButton
+                  userId={profile._id}
+                  initialFollowing={isFollowing}
+                  onFollowChange={handleFollowChange}
+                />
+              </div>
 
-        {/* Story highlights - visual placeholder */}
-        {/* {isOwnProfile && (
-          <div className="mt-7">
-            <h3 className="text-sm font-bold text-slate-900">
-              Story Highlights
-            </h3>
-
-            <p className="mt-1 text-xs text-slate-500">
-              Keep your favorite stories on your profile
-            </p>
-
-            <div className="mt-4 flex gap-5">
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-slate-300 bg-white sm:h-20 sm:w-20">
-                  <Plus size={25} className="text-slate-500" />
-                </div>
-                <span className="text-xs text-slate-600">New</span>
+              <div className="min-w-0 flex-1">
+                <MessageButton userId={profile._id} />
               </div>
             </div>
-          </div>
-        )} */}
 
+          )}
 
-        <Highlights
-          username={username}
-          isOwnProfile={isOwnProfile}
-          onCreate={() => setShowCreateHighlight(true)}
-          onSelect={setSelectedHighlight}
-          refreshKey={highlightsRefreshKey}
-        />
+        </div>
 
-        {/* Profile content tabs */}
+        {/* Highlights */}
+        <div className="mt-6 sm:mt-8">
+          <Highlights
+            username={username}
+            isOwnProfile={isOwnProfile}
+            onCreate={() => setShowCreateHighlight(true)}
+            onSelect={setSelectedHighlight}
+            refreshKey={highlightsRefreshKey}
+          />
+        </div>
+
+        {/* Profile tabs */}
         <div className="mt-7 flex border-t border-slate-200">
+
           <div className="flex flex-1 items-center justify-center border-t-2 border-slate-900 py-3 text-slate-900">
             <Grid3X3 size={19} />
           </div>
@@ -404,11 +380,12 @@ export default function ProfileHeader({
           <div className="flex flex-1 items-center justify-center border-t-2 border-transparent py-3 text-slate-400">
             <Users size={19} />
           </div>
+
         </div>
 
       </div>
 
-
+      {/* Create Highlight */}
       {showCreateHighlight && (
         <CreateHighlightModal
           onClose={() => setShowCreateHighlight(false)}
@@ -416,6 +393,7 @@ export default function ProfileHeader({
         />
       )}
 
+      {/* Highlight Viewer */}
       {selectedHighlight && (
         <HighlightViewer
           highlight={selectedHighlight}
@@ -425,7 +403,7 @@ export default function ProfileHeader({
         />
       )}
 
-
+      {/* Story Upload */}
       {showStoryUpload && (
         <StoryUploadModal
           onClose={() => setShowStoryUpload(false)}
@@ -433,6 +411,7 @@ export default function ProfileHeader({
         />
       )}
 
+      {/* Story Viewer */}
       {showStoryViewer && (
         <StoryViewer
           username={username}
@@ -444,10 +423,10 @@ export default function ProfileHeader({
         />
       )}
 
-
+      {/* Avatar Viewer */}
       {showAvatarViewer && (
         <div
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-3 sm:p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               setShowAvatarViewer(false);
@@ -458,20 +437,21 @@ export default function ProfileHeader({
             type="button"
             onClick={() => setShowAvatarViewer(false)}
             aria-label="Close profile picture"
-            className="absolute right-5 top-5 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20"
+            className="absolute right-3 top-3 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-white/20 sm:right-5 sm:top-5 sm:p-3"
           >
             <X size={24} />
           </button>
 
-          <div className="flex max-h-[85vh] max-w-[90vw] items-center justify-center">
+          <div className="flex max-h-[85dvh] max-w-[95vw] items-center justify-center">
             <img
               src={avatarUrl}
               alt={`${name}'s profile picture`}
-              className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain shadow-2xl"
+              className="max-h-[85dvh] max-w-[95vw] rounded-xl object-contain shadow-2xl"
             />
           </div>
         </div>
       )}
+
     </section>
   );
 }
