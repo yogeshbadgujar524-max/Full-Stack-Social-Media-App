@@ -25,7 +25,10 @@ const app = express();
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "https://social-media-app-rho-three.vercel.app",
+    origin: [
+      "http://localhost:3000",
+      "https://social-media-app-rho-three.vercel.app",
+    ],
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
@@ -58,10 +61,10 @@ app.use(express.json({ limit: "10kb" }));
 
 // 2. Configure CORS
 app.use(
-    cors({
-        origin: process.env.CLIENT_URL,
-        credentials: true,
-    })
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  })
 );
 
 // 3. Parse cookies
@@ -74,10 +77,10 @@ app.use("/api/chat", healthRoutes)
 
 // 4. Health check API
 app.get("/api/chat", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Community Connect API is running",
-    });
+  res.status(200).json({
+    success: true,
+    message: "Community Connect API is running",
+  });
 });
 
 app.use("/api/auth", authLimiter, authRoutes);
@@ -103,10 +106,10 @@ app.use("/api/saved-posts", savedPostRoutes);
 
 // 5. Handle unknown routes
 app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        message: "API route not found",
-    });
+  res.status(404).json({
+    success: false,
+    message: "API route not found",
+  });
 });
 
 app.use(errorMiddleware)
