@@ -25,8 +25,10 @@ import {
 import FollowButton from "@/components/profile/FollowButton";
 import CommentSection from "@/components/feed/CommentSection";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL;
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://full-stack-social-media-app-1-5yrm.onrender.com/api"
+).replace(/\/$/, "");
 
 export default function PostDetailPage() {
   const { postId } = useParams();
@@ -190,13 +192,31 @@ export default function PostDetailPage() {
   const mediaItems = post.media?.length
     ? post.media
     : (post.images || []).map((url) => ({
-        type: "image",
-        url,
-      }));
+      type: "image",
+      url,
+    }));
 
   const getMediaUrl = (media) => {
-    if (media.url) return media.url;
-    return `${API_URL}/media/${media.fileId}`;
+    if (!media) return "";
+
+    if (media.url) {
+      // Handle old localhost URLs
+      if (media.url.includes("localhost:5000")) {
+        return media.url.replace(
+          /^https?:\/\/localhost:5000\/api/,
+          API_URL
+        );
+      }
+
+      return media.url;
+    }
+
+    // Handle GridFS media
+    if (media.fileId) {
+      return `${API_URL}/media/${media.fileId}`;
+    }
+
+    return "";
   };
 
   return (
@@ -215,6 +235,7 @@ export default function PostDetailPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_0.9fr]">
 
+
           {/* Media section */}
           <section className="min-w-0 bg-black flex items-center justify-center">
             {mediaItems.length > 0 ? (
@@ -225,6 +246,8 @@ export default function PostDetailPage() {
                   const isVideo =
                     media.type === "video" ||
                     media.contentType?.startsWith("video/");
+
+                  if (!mediaUrl) return null;
 
                   return (
                     <div
@@ -245,6 +268,7 @@ export default function PostDetailPage() {
                         <img
                           src={mediaUrl}
                           alt={`Post media ${index + 1}`}
+                          loading="lazy"
                           className="w-full max-h-[75vh] object-contain"
                         />
                       )}
@@ -258,6 +282,7 @@ export default function PostDetailPage() {
               </div>
             )}
           </section>
+
 
           {/* Post information */}
           <section className="min-w-0 flex flex-col">
@@ -335,11 +360,10 @@ export default function PostDetailPage() {
                 <button
                   onClick={handleLike}
                   disabled={likeLoading}
-                  className={`inline-flex items-center gap-2 text-sm font-semibold transition ${
-                    liked
-                      ? "text-red-500"
-                      : "text-slate-600 hover:text-red-500"
-                  } disabled:opacity-50`}
+                  className={`inline-flex items-center gap-2 text-sm font-semibold transition ${liked
+                    ? "text-red-500"
+                    : "text-slate-600 hover:text-red-500"
+                    } disabled:opacity-50`}
                 >
                   <Heart
                     size={22}
@@ -357,11 +381,10 @@ export default function PostDetailPage() {
                   onClick={handleSave}
                   disabled={saveLoading}
                   aria-label={saved ? "Unsave post" : "Save post"}
-                  className={`ml-auto inline-flex items-center gap-2 text-sm font-semibold transition ${
-                    saved
-                      ? "text-indigo-600"
-                      : "text-slate-600 hover:text-indigo-600"
-                  } disabled:opacity-50`}
+                  className={`ml-auto inline-flex items-center gap-2 text-sm font-semibold transition ${saved
+                    ? "text-indigo-600"
+                    : "text-slate-600 hover:text-indigo-600"
+                    } disabled:opacity-50`}
                 >
                   <Bookmark
                     size={22}
