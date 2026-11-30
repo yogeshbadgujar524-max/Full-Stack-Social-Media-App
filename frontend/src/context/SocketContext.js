@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -13,7 +14,8 @@ import { useAuth } from "@/context/AuthContext";
 const SocketContext = createContext(null);
 
 const SOCKET_URL =
-  process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_SOCKET_URL ||
+  "http://localhost:5000";
 
 export function SocketProvider({ children }) {
   const { user } = useAuth();
