@@ -9,12 +9,9 @@ let io;
 export const initializeSocket = (httpServer) => {
   io = new Server(httpServer, {
     cors: {
-      origin: [
-        "http://localhost:3000",
-        "https://social-media-app-rho-three.vercel.app"
-      ],
-      credentials: true
-    }
+      origin: process.env.CLIENT_URL,
+      credentials: true,
+    },  
   });
 
   // Authenticate socket connections
@@ -48,18 +45,18 @@ export const initializeSocket = (httpServer) => {
     }
   });
 
-  io.on("connection", (socket) => {
-    console.log(`User connected: ${socket.userId}`);
+io.on("connection", (socket) => {
+  console.log(`User connected: ${socket.userId}`);
 
-    socket.join(`user:${socket.userId}`);
+  socket.join(`user:${socket.userId}`);
 
-    registerChatEvents(io, socket);
-    registerPresenceEvents(io, socket);
+  registerChatEvents(io, socket);
+  registerPresenceEvents(io, socket);
 
-    socket.on("disconnect", () => {
-      console.log(`User disconnected: ${socket.userId}`);
-    });
+  socket.on("disconnect", () => {
+    console.log(`User disconnected: ${socket.userId}`);
   });
+});
 
   return io;
 };
