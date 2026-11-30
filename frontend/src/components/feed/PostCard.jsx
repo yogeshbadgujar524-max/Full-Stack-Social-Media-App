@@ -22,7 +22,9 @@ import {
 import CommentSection from "@/components/feed/CommentSection";
 
 const API_URL =
-    process.env.NEXT_PUBLIC_API_URL;
+    (process.env.NEXT_PUBLIC_API_URL ||
+        "https://full-stack-social-media-app-1-5yrm.onrender.com/api"
+    ).replace(/\/$/, "");
 
 export default function PostCard({
     post,
@@ -75,10 +77,25 @@ export default function PostCard({
             url,
         }));
 
-    const getMediaUrl = (media) => {
-        if (media.url) return media.url;
 
-        return `${API_URL}/media/${media.fileId}`;
+    const getMediaUrl = (media) => {
+        if (media.url) {
+            // Handle older URLs that still point to localhost.
+            if (media.url.includes("localhost:5000")) {
+                return media.url.replace(
+                    /^https?:\/\/localhost:5000\/api/,
+                    API_URL
+                );
+            }
+
+            return media.url;
+        }
+
+        if (media.fileId) {
+            return `${API_URL}/media/${media.fileId}`;
+        }
+
+        return "";
     };
 
     // Like / Unlike

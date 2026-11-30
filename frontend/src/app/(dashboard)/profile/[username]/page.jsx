@@ -243,9 +243,21 @@ export default function ProfilePage() {
 
                             const firstMedia = mediaItems[0];
 
+                            const API_URL =
+                                (process.env.NEXT_PUBLIC_API_URL ||
+                                    "https://full-stack-social-media-app-1-5yrm.onrender.com/api"
+                                ).replace(/\/$/, "");
+
+
                             const mediaUrl = firstMedia
-                                ? firstMedia.url ||
-                                `${process.env.NEXT_PUBLIC_API_URL}/media/${firstMedia.fileId}`
+                                ? firstMedia.url?.replace(
+                                    /^https?:\/\/localhost:5000\/api/,
+                                    API_URL
+                                ) || (
+                                    firstMedia.fileId
+                                        ? `${API_URL}/media/${firstMedia.fileId}`
+                                        : null
+                                )
                                 : null;
 
                             const isVideo = firstMedia?.type === "video";
