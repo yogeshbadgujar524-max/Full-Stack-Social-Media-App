@@ -432,9 +432,9 @@ export default function HomePage() {
                     <Link href="/" className="text-lg font-extrabold">
                         Community<span className="text-indigo-600">Connect</span>
                     </Link>
-
                     <p className="text-center text-sm text-slate-500">
-                        © {new Date().getFullYear()} Community Connect. Built for meaningful connections.
+                        © {new Date("2026-01-01").getFullYear()} Community Connect.
+                        Built for meaningful connections.
                     </p>
 
                     <div className="flex gap-5 text-sm text-slate-500">
