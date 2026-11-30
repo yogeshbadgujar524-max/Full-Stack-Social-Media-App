@@ -26,7 +26,7 @@ import FollowButton from "@/components/profile/FollowButton";
 import CommentSection from "@/components/feed/CommentSection";
 
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+  process.env.NEXT_PUBLIC_API_URL;
 
 export default function PostDetailPage() {
   const { postId } = useParams();

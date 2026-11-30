@@ -245,7 +245,7 @@ export default function ProfilePage() {
 
                             const mediaUrl = firstMedia
                                 ? firstMedia.url ||
-                                `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"}/media/${firstMedia.fileId}`
+                                `${process.env.NEXT_PUBLIC_API_URL}/media/${firstMedia.fileId}`
                                 : null;
 
                             const isVideo = firstMedia?.type === "video";
